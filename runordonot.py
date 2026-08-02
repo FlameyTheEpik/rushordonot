@@ -7,7 +7,7 @@ cApi_key = "Bearer 30981eaa34fc5c08a44710581511db1a"
 cApi_host = "busmaps.com"
 StopID = 2644940309058587667
 
-URL = f'https://capi.busmaps.com:8443/nextDepartures?stopId={StopID}&regionName=central_europe&countryIso=LTU&radius=0&results=10&barrierMode=0'
+URL = f'https://capi.busmaps.com:8443/nextDepartures?stopId={StopID}&regionName=central_europe&countryIso=LTU&radius=0&results=5&barrierMode=0'
 
 headers = {
     "capi-key": cApi_key,
@@ -34,13 +34,9 @@ while True:
                 mins_left = int(arrival_time[3:5]) - datetime.datetime.now().minute
                 soon = f"{hours_left * 60 + mins_left}"
 
-                print(f"L_{line}; FL_{lineLong}; AT_{arrival_time}; CL_{colour}, EX_{soon}", file=f)
+                print(f"L_{line}; FL_{lineLong}; AT_{arrival_time}; CL_{colour}; EX_{soon};", file=f)
 
     else:
         print(f"!!!FAIL!!! Code:{response.status_code}")
 
     time.sleep(30)
-
-#curl -H "capi-key: Bearer 938f1a5df320a805392c416087241382" \
-#     -H "capi-host: busmaps.com" \
-#     "https://capi.busmaps.com:8443/nextDepartures?stopId=5128401177821049748&regionName=central_europe&countryIso=LTU&radius=0&results=10&barrierMode=0"

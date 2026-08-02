@@ -1,10 +1,5 @@
-L_3; FL_Kauno ligoninė (Šilainiai) - Onkologijos ligoninė; AT_17:54; CL_DC3131, EX_1
-L_14; FL_Islandijos pl. - Centras - Islandijos pl; AT_17:57; CL_008000, EX_4
-L_11; FL_Islandijos pl. - Kaniūkai; AT_17:59; CL_008000, EX_6
-L_13; FL_Islandijos pl. - Centras - islandijos pl; AT_18:00; CL_008000, EX_7
-L_12; FL_Petrašiūnai - Klinikos - Petrašiūnai; AT_18:07; CL_008000, EX_14
-L_14; FL_Islandijos pl. - Centras - Islandijos pl; AT_18:08; CL_008000, EX_15
-L_13; FL_Islandijos pl. - Centras - islandijos pl; AT_18:11; CL_008000, EX_18
-L_11; FL_Islandijos pl. - Kaniūkai; AT_18:13; CL_008000, EX_20
-L_3; FL_Kauno ligoninė (Šilainiai) - Onkologijos ligoninė; AT_18:17; CL_DC3131, EX_24
-L_16; FL_Partizanų g. - Centras - Partizanų g; AT_18:18; CL_008000, EX_25
+L_14; FL_Islandijos pl. - Centras - Islandijos pl; AT_19:57; CL_008000; EX_1;
+L_5; FL_Petrašiūnai - Kėdainių g; AT_20:06; CL_008000; EX_10;
+L_12; FL_Petrašiūnai - Klinikos - Petrašiūnai; AT_20:06; CL_008000; EX_10;
+L_13; FL_Islandijos pl. - Centras - islandijos pl; AT_20:07; CL_008000; EX_11;
+L_11; FL_Islandijos pl. - Kaniūkai; AT_20:08; CL_008000; EX_12;
