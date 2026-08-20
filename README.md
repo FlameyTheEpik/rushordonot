@@ -4,5 +4,9 @@ Essentially, idea came when me and a friend were talking about how the nearby sh
 
 If anyone were to use it, feel free to change the location, it works anyway and the API is fully free.
 
-!![H=---=H]!! DISCLAIMER !![H=---=H]!! AI USAGE !![H=---=H]!! DISCLAIMER !![H=---=H]!!
-The JavaScript code was generated using a Large Language Model - Gemini 3.1 Pro to be exact. I do not claim any understanding of this code, nor do I claim to be able to maintain it if something were to change. I have a relatively basic understanding of JavaScript and seek to improve it as time goes on. Only reason I used a generative AI is because I lack the time to learn it properly to that degree and lack the people who know it, it was the last piece to tie my entire project (display and code) together. I am personally against vibe-coding, as it does not teach you, nor is it useful in production cases, however for such a simple project I did not have the patience to piece it together entirely, as I am currently working on learning C++ in private.
+The system uses an API pull to check a specific stop from busmaps.com with a python script.
+The python script, as a result, records the next 5 bus stops into a .txt file. Every several seconds it is refreshed for maximum accuracy and is rewritten.
+
+The JavaScript code, which had AI utilised to complete it, then reads the information and changes the values depending on the .txt file's contents. That information is displayed in the html website and formatted by the CSS style script.
+
+This was initially meant to run on a raspberry pi zero2w, however, as it can be run through the github pages thing, I believe that's rather useless. Therefore, if utilised, it can be run through github pages and shown on essentially any device, all that needs to be changed is the bus stop ID (1 line of code). The frequency at which it updates can be tweaked, however, due to the limited amount of API calls that busmaps.com allows, around 15-30 seconds is ideal, unless a script is put into place where it automatically shuts down at nighttime.
