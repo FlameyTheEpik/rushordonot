@@ -1,6 +1,7 @@
 import requests
 import time
 import datetime
+import sys
 
 
 cApi_key = "Bearer 30981eaa34fc5c08a44710581511db1a"
@@ -15,7 +16,7 @@ headers = {
 }
 
 
-while True:
+def update_bus_info():
     response = requests.get(URL, headers=headers)
     if response.status_code == 200:
         bus_data = response.json()
@@ -39,4 +40,10 @@ while True:
     else:
         print(f"!!!FAIL!!! Code:{response.status_code}")
 
-    time.sleep(30)
+
+if "--once" in sys.argv:
+    update_bus_info()
+else:
+    while True:
+        update_bus_info()
+        time.sleep(30)

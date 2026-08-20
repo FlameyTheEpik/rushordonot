@@ -1,6 +1,6 @@
 # rushordonot
 A simple system to pull bus stop API and display arrival times, busses
-Essentially, idea came when me and a friend were talking about how the nearby shopping mall has a nice display for bus arrival times. During that moment, I remembered I sorta kinda know python and knew HTML+CSS before, so I may as well take a crack at it. Turns out the Python, HTML and CSS portions were by far the most simple, and I learned a few new things along the way. So far, it only displays the arrival and bus times of a random stop in Lithuaia, but it can be quite easily adapted for more serious use cases.
+Essentially, idea came when me and a friend were talking about how the nearby shopping mall has a nice display for bus arrival times. During that moment, I remembered I sorta kinda know python and knew HTML+CSS before, so I may as well take a crack at it. Turns out the Python, HTML and CSS portions were by far the most simple, and I learned a few new things along the way. So far, it only displays the arrival and bus times of a random stop in Lithuania, but it can be quite easily adapted for more serious use cases.
 
 If anyone were to use it, feel free to change the location, it works anyway and the API is fully free.
 
