@@ -1,37 +1,52 @@
 // Wait for the HTML to load before running the script
 document.addEventListener("DOMContentLoaded", () => {
-  
-  let allBuses = []; 
+
+  let allBuses = [];
+  const apiUrl = "https://capi.busmaps.com:8443/nextDepartures" +
+    "?stopId=2644940309058587667" +
+    "&regionName=central_europe" +
+    "&countryIso=LTU" +
+    "&radius=0&results=5&barrierMode=0";
+  const apiHeaders = {
+    "capi-key": "Bearer 30981eaa34fc5c08a44710581511db1a",
+    "capi-host": "busmaps.com"
+  };
+
+  function minutesUntil(time) {
+    if (!time || time === "N/A") return "N/A";
+
+    const [hours, minutes] = time.split(":").map(Number);
+    const now = new Date();
+    const departure = new Date(now);
+    departure.setHours(hours, minutes, 0, 0);
+
+    if (departure < now) departure.setDate(departure.getDate() + 1);
+    return Math.round((departure - now) / 60000);
+  }
 
   function fetchBusData() {
-    // THE FIX: Generate a unique timestamp and attach it to the file path
-    const timestamp = new Date().getTime();
-    const url = `busInfo.txt?t=${timestamp}`;
-
-    // Fetch using the new unique URL
-    fetch(url)
+    fetch(apiUrl, { headers: apiHeaders })
       .then(response => {
         if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-        return response.text();
+        return response.json();
       })
       .then(data => {
-        allBuses = []; 
-        const rows = data.trim().split('\n');
+        const departures = data.stopDepartures?.[0]?.departureList || [];
+        allBuses = departures.slice(0, 5).map(trip => {
+          const rawTime = trip.rtDepartureTime || trip.departureTime || "N/A";
+          const arrivalTime = rawTime.includes("T")
+            ? rawTime.substring(11, 16)
+            : rawTime.substring(0, 5);
 
-        rows.forEach(row => {
-          const columns = row.split(';');
-          if (columns.length >= 5) {
-            allBuses.push({
-              line: columns[0].trim(),
-              fLine: columns[1].trim(),
-              AT: columns[2].trim(),
-              col: columns[3].trim(),
-              soon: columns[4].trim()
-            });
-          }
+          return {
+            line: `L_${trip.routeShortName || "N/A"}`,
+            fLine: `FL_${trip.routeLongName || "N/A"}`,
+            AT: `AT_${arrivalTime}`,
+            col: `CL_${trip.routeColor || "008000"}`,
+            soon: `EX_${minutesUntil(arrivalTime)}`
+          };
         });
 
-        // Call the function to push the new data into the HTML
         updateDisplay();
       })
       .catch(error => console.error('Error fetching the bus info:', error));
@@ -70,8 +85,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Execute immediately on load, then every 5 seconds
+  // Execute immediately on load, then every 30 seconds
   fetchBusData();
-  setInterval(fetchBusData, 5000);
+  setInterval(fetchBusData, 30000);
   
 });
