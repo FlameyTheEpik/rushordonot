@@ -1,6 +1,7 @@
 // Wait for the HTML to load before running the script
 document.addEventListener("DOMContentLoaded", () => {
 
+  const useFileMode = false;
   let allBuses = [];
   const apiUrl = "https://capi.busmaps.com:8443/nextDepartures" +
     "?stopId=2644940309058587667" +
@@ -25,12 +26,34 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function fetchBusData() {
-    fetch(apiUrl, { headers: apiHeaders })
-      .then(response => {
-        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-        return response.json();
-      })
+    const request = useFileMode
+      ? fetch(`busInfo.txt?t=${Date.now()}`).then(response => {
+          if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+          return response.text();
+        })
+      : fetch(apiUrl, { headers: apiHeaders }).then(response => {
+          if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+          return response.json();
+        });
+
+    request
       .then(data => {
+        if (useFileMode) {
+          allBuses = data.trim().split("\n").map(row => {
+            const columns = row.split(";");
+            return {
+              line: columns[0]?.trim() || "L_N/A",
+              fLine: columns[1]?.trim() || "FL_N/A",
+              AT: columns[2]?.trim() || "AT_N/A",
+              col: columns[3]?.trim() || "CL_008000",
+              soon: columns[4]?.trim() || "EX_N/A"
+            };
+          }).filter(bus => bus.line !== "L_N/A");
+
+          updateDisplay();
+          return;
+        }
+
         const departures = data.stopDepartures?.[0]?.departureList || [];
         allBuses = departures.slice(0, 5).map(trip => {
           const rawTime = trip.rtDepartureTime || trip.departureTime || "N/A";
