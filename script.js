@@ -17,12 +17,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!time || time === "N/A") return "N/A";
 
     const [hours, minutes] = time.split(":").map(Number);
-    const now = new Date();
-    const departure = new Date(now);
-    departure.setHours(hours, minutes, 0, 0);
+    const vilniusParts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Vilnius",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).formatToParts(new Date());
+    const currentHours = Number(vilniusParts.find(part => part.type === "hour").value);
+    const currentMinutes = Number(vilniusParts.find(part => part.type === "minute").value);
+    let difference = (hours * 60 + minutes) - (currentHours * 60 + currentMinutes);
 
-    if (departure < now) departure.setDate(departure.getDate() + 1);
-    return Math.round((departure - now) / 60000);
+    if (difference < 0) difference += 24 * 60;
+    return difference;
   }
 
   function fetchBusData() {
